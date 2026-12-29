@@ -265,6 +265,18 @@
       font-weight: 700
     }
 
+    .service-book {
+      display: flex;
+      width: 100%;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .service-book:hover {
+      background: var(--rose);
+      transform: translateY(-2px);
+    }
+
     .about {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -605,31 +617,37 @@
             <h3>Hair styling</h3>
             <p>Fresh cuts, beautiful blow-dries and styles that suit your personality.</p>
             <div class="service-bottom"><span>From</span><span class="price">₹599</span></div>
+            <a class="btn service-book" href="#booking" data-service="Hair styling">Book Now →</a>
           </article>
           <article class="service-card reveal"><span class="service-number">02 / Colour</span>
             <h3>Hair colour</h3>
             <p>Natural tones, rich colour and highlights for a look you will love.</p>
             <div class="service-bottom"><span>From</span><span class="price">₹1,499</span></div>
+            <a class="btn service-book" href="#booking" data-service="Hair colour">Book Now →</a>
           </article>
           <article class="service-card reveal"><span class="service-number">03 / Care</span>
             <h3>Skin care</h3>
             <p>Relaxing facials and refreshing treatments for a healthy-looking glow.</p>
             <div class="service-bottom"><span>From</span><span class="price">₹899</span></div>
+            <a class="btn service-book" href="#booking" data-service="Skin care">Book Now →</a>
           </article>
           <article class="service-card reveal"><span class="service-number">04 / Nails</span>
             <h3>Nail care</h3>
             <p>Neat manicures, pedicures and polished finishing touches.</p>
             <div class="service-bottom"><span>From</span><span class="price">₹499</span></div>
+            <a class="btn service-book" href="#booking" data-service="Nail care">Book Now →</a>
           </article>
           <article class="service-card reveal"><span class="service-number">05 / Make-up</span>
             <h3>Make-up</h3>
             <p>Soft everyday looks or special occasion make-up, tailored to you.</p>
             <div class="service-bottom"><span>From</span><span class="price">₹1,999</span></div>
+            <a class="btn service-book" href="#booking" data-service="Make-up">Book Now →</a>
           </article>
           <article class="service-card reveal"><span class="service-number">06 / Relax</span>
             <h3>Hair spa</h3>
             <p>A nourishing, relaxing treatment to give your hair extra care.</p>
             <div class="service-bottom"><span>From</span><span class="price">₹999</span></div>
+            <a class="btn service-book" href="#booking" data-service="Hair spa">Book Now →</a>
           </article>
         </div>
       </div>
@@ -640,7 +658,7 @@
           src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=85"
           alt="Salon stylist at work"></div>
       <div class="about-copy reveal">
-        <div class="eyebrow">Welcome to Lumière</div>
+        <div class="eyebrow">Welcome to Noor Beauty</div>
         <h2>Beauty is in the details.</h2>
         <p>We believe a salon visit should feel like a pause in your busy day. Our friendly team focuses on the little
           details, listens to what you want and helps you feel your best.</p>
@@ -731,8 +749,16 @@
           observer.unobserve(entry.target);
         }
       });
-    }, {threshold: 0.12});
+    }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Service card buttons select the matching service and jump to the booking form.
+    document.querySelectorAll('.service-book').forEach(button => {
+      button.addEventListener('click', () => {
+        const selectedService = button.dataset.service;
+        document.getElementById('service').value = selectedService;
+      });
+    });
 
     const dateInput = document.getElementById('date');
     dateInput.min = new Date().toISOString().split('T')[0];
